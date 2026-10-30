@@ -593,5 +593,21 @@ export const products = [
     "affiliate_url": "https://link.amazon/B0j0lQfBF",
     "destacado": false,
     "orden": 30
+  },
+  {
+    "id": "skechers-uno-stand-on-air",
+    "nombre": "Skechers Uno Stand On Air",
+    "categoria": "Moda y accesorios",
+    "categoria_id": "moda-accesorios",
+    "imagen": "assets/img/products/generated/skechers-uno-stand-on-air.webp",
+    "descripcion": "Zapatillas Skechers Uno Stand On Air de estilo urbano y casual, con diseño elegante, acabado tipo piel sintética y suela con cámara de aire visible. Una alternativa para quienes buscan comodidad sin renunciar a una apariencia más arreglada.",
+    "uso": "Las utilizo principalmente para ir a la oficina y para salir. Me permiten vestir de manera casual pero elegante, manteniendo la comodidad de unas zapatillas. Para practicar deporte prefiero seguir utilizando mis otros modelos de Skechers de tela.",
+    "lo_que_nos_gusta": "Su diseño elegante, la comodidad y la mayor sensación de sujeción del pie respecto a otros modelos de Skechers de tela. Combinan bien con ropa de oficina y de diario. Además, su acabado parece más fácil de limpiar y menos expuesto a la humedad que el tejido de unas zapatillas convencionales.",
+    "lo_que_no": "El ajuste es más firme que en otros modelos de Skechers de tela, aunque personalmente no me resulta incómodo. Varios compradores de Amazon comentan que pueden quedar algo justas y recomiendan revisar bien la talla, especialmente si se tiene el pie ancho. Todavía no he comprobado su comportamiento con lluvia ni si son impermeables.",
+    "opinion": "Estoy encantado con estas Skechers. Las compré pensando principalmente en utilizarlas para ir a la oficina y han resultado una elección estupenda. Son elegantes, cómodas y sujetan el pie algo más que los modelos de tela que utilizo habitualmente, sin llegar a molestarme. Por su acabado, tengo la impresión de que pueden proteger mejor frente a la lluvia, aunque todavía tengo que comprobarlo. Creo que van a convertirse en mis zapatillas favoritas para trabajar y salir. Para hacer deporte seguiré utilizando mis otras Skechers. Por ahora, una compra que repetiría sin dudarlo.",
+    "rating": 5,
+    "affiliate_url": "https://link.amazon/B01WVbuLx",
+    "destacado": true,
+    "orden": 31
   }
 ];
