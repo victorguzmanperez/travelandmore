@@ -1,0 +1,13 @@
+/* Travel & More: estilos exclusivos de Revolut */
+.rev-hero,.rev-invite {padding:clamp(1.25rem,4vw,2.5rem);border-radius:var(--radius-lg);background:var(--color-text);color:var(--color-surface);margin:1rem 0 2rem;}
+.rev-hero h1,.rev-invite h2 {color:inherit;line-height:1.15;}
+.rev-kicker {font-size:.75rem;letter-spacing:.13em;color:#f2d69a;font-weight:700;}
+.rev-button {display:inline-flex;align-items:center;min-height:44px;padding:.8rem 1.1rem;background:#f2d69a;color:#17324a;border-radius:var(--radius-sm);font-weight:750;text-decoration:none;}
+.rev-button:hover {background:#fff1cf;}.rev-button:focus-visible {outline:3px solid white;outline-offset:4px;}
+.rev-disclosure {font-size:.85rem;color:#e3e9ee;margin-top:1rem;}.rev-disclosure a {color:inherit;}
+.rev-grid,.rev-example {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin:1.25rem 0;}
+.rev-grid article,.rev-example div {padding:1rem;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-surface);}
+.rev-grid article span {font-size:1.6rem;}.rev-grid h3 {font-size:1.05rem;margin:.5rem 0;}.rev-example strong,.rev-example small {display:block;}.rev-example strong {font-size:1.4rem;}
+@media(max-width:600px){.rev-grid {grid-template-columns:1fr;}.rev-example {grid-template-columns:1fr;}.rev-button {width:100%;justify-content:center;text-align:center;}}
+
+.rev-nav{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.5rem 0}.rev-nav a{padding:.5rem .8rem;border:1px solid var(--color-border);border-radius:1rem;background:var(--color-surface)}.revolut-page section{scroll-margin-top:1rem}.rev-table{overflow-x:auto}.rev-table table{width:100%;border-collapse:collapse;background:var(--color-surface)}.rev-table caption{text-align:left;font-weight:700;padding:.7rem}.rev-table th,.rev-table td{text-align:left;padding:.65rem;border-bottom:1px solid var(--color-border)}.rev-calculator{padding:1.2rem;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg)}.rev-calculator label{display:block;font-weight:700;margin:.7rem 0 .3rem}.rev-calculator input,.rev-calculator select{width:100%;max-width:100%;padding:.65rem;font:inherit;border:1px solid #8795a2;border-radius:.5rem;color:#17324a;background:white}.rev-calculator .rev-example{grid-template-columns:repeat(2,minmax(0,1fr))}.rev-note{font-size:.9rem;color:var(--color-text-soft);margin:2rem 0}.rev-grid article p{margin-bottom:0}.rev-hero p,.rev-invite p{color:inherit}.rev-hero .rev-disclosure,.rev-invite .rev-disclosure{color:#e3e9ee}.rev-hero .rev-kicker{color:#f2d69a}

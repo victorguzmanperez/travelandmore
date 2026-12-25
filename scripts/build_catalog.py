@@ -70,7 +70,6 @@ BOOK_HEADERS = [
     "autor",
     "categoria",
     "estado",
-    "imagen",
     "descripcion",
     "opinion",
     "rating",
@@ -80,6 +79,8 @@ BOOK_HEADERS = [
     "orden",
 ]
 
+
+IMAGE_HEADERS = ["libro_id", "tipo", "imagen", "orden", "texto_alternativo", "pie_foto", "activo"]
 
 PRODUCT_HEADERS = [
     "id",
@@ -1011,10 +1012,45 @@ def validate_category_reference(
     return name, category["id"]
 
 
+def load_book_images(rows, book_rows, errors):
+    ids = {cell_text(data["id"]) for _, data in book_rows}
+    galleries = {}
+    seen_orders = set()
+    seen_paths = set()
+    for number, data in rows:
+        location = f"05_IMAGENES_LIBROS!fila {number}"
+        item_id = validate_id(data["libro_id"], "libro_id", location, errors)
+        if item_id not in ids:
+            errors.append(f"{location}: libro_id desconocido '{item_id}'.")
+        active = parse_yes_no(data["activo"], "activo", location, errors)
+        kind = cell_text(data["tipo"])
+        if kind not in {"Portada", "Personal", "Promocional"}:
+            errors.append(f"{location}: tipo de imagen no valido.")
+        order = parse_order(data["orden"], location, errors)
+        if order < 1:
+            errors.append(f"{location}: orden debe ser >= 1.")
+        if not active:
+            continue
+        path = validate_image(data["imagen"], "assets/img/books/", location, errors)
+        if not path:
+            errors.append(f"{location}: imagen obligatoria.")
+        if (item_id, order) in seen_orders or (item_id, path) in seen_paths:
+            errors.append(f"{location}: orden o imagen duplicado.")
+        seen_orders.add((item_id, order))
+        seen_paths.add((item_id, path))
+        alt = require_text(data["texto_alternativo"], "texto_alternativo", location, errors)
+        galleries.setdefault(item_id, []).append({"tipo": kind, "imagen": path, "orden": order,
+            "texto_alternativo": alt, "pie_foto": cell_text(data["pie_foto"])})
+    for images in galleries.values():
+        images.sort(key=lambda image: image["orden"])
+    return galleries
+
+
 def load_books(
     rows,
     category_map,
     errors,
+    galleries,
 ):
     books = []
     seen_ids = set()
@@ -1078,12 +1114,10 @@ def load_books(
             errors,
         )
 
-        image = validate_image(
-            data["imagen"],
-            "assets/img/books/",
-            location,
-            errors,
-        )
+        images = galleries.get(item_id, [])
+        image = images[0]["imagen"] if images else ""
+        if active and not images:
+            errors.append(f"{location}: libro activo sin imagen activa.")
 
         title = cell_text(data["titulo"])
         author = cell_text(data["autor"])
@@ -1161,6 +1195,7 @@ def load_books(
             "categoria_id": category_id,
             "estado": state,
             "imagen": image,
+            "imagenes": images,
             "descripcion": cell_text(
                 data["descripcion"]
             ),
@@ -1504,6 +1539,7 @@ def build(
 
     required_sheets = [
         "00_CONFIG",
+        "05_IMAGENES_LIBROS",
         SHEETS["books"],
         SHEETS["products"],
         SHEETS["book_categories"],
@@ -1565,10 +1601,14 @@ def build(
         errors,
     )
 
+    image_rows = read_table(workbook["05_IMAGENES_LIBROS"], IMAGE_HEADERS, errors)
+    galleries = load_book_images(image_rows, book_rows, errors)
+
     books = load_books(
         book_rows,
         book_category_map,
         errors,
+        galleries,
     )
 
     products = load_products(

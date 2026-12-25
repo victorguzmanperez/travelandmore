@@ -239,6 +239,46 @@ function createDisclosure(label) {
   };
 }
 
+function createBookGallery(book) {
+  const photos = book.imagenes?.length ? book.imagenes :
+    (book.imagen ? [{ imagen: book.imagen, texto_alternativo: `Portada de ${book.titulo}` }] : []);
+  if (!photos.length) return null;
+  const gallery = createElement("div", "book-gallery");
+  const media = createImage(photos[0].imagen, photos[0].texto_alternativo);
+  const image = media.querySelector("img");
+  const link = createElement("a", "book-gallery__open");
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.append(image);
+  media.append(link);
+  gallery.append(media);
+  const caption = createElement("p", "book-gallery__caption");
+  caption.setAttribute("aria-live", "polite");
+  gallery.append(caption);
+  let index = 0;
+  function show(next) {
+    index = (next + photos.length) % photos.length;
+    const photo = photos[index];
+    image.src = photo.imagen;
+    image.alt = photo.texto_alternativo || book.titulo;
+    link.href = photo.imagen;
+    link.setAttribute("aria-label", `Ampliar imagen: ${image.alt}`);
+    caption.textContent = [photos.length > 1 ? `${index + 1} / ${photos.length}` : "", photo.tipo, photo.pie_foto].filter(Boolean).join(" · ");
+  }
+  if (photos.length > 1) {
+    const controls = createElement("div", "book-gallery__controls");
+    for (const [label, delta] of [["Anterior", -1], ["Siguiente", 1]]) {
+      const button = createElement("button", "catalog-action", label);
+      button.type = "button";
+      button.addEventListener("click", () => show(index + delta));
+      controls.append(button);
+    }
+    gallery.append(controls);
+  }
+  show(0);
+  return gallery;
+}
+
 function createBookCard(book) {
   const card = createElement(
     "article",
@@ -251,10 +291,7 @@ function createBookCard(book) {
     );
   }
 
-  const image = createImage(
-    book.imagen,
-    `Portada de ${book.titulo}`
-  );
+  const image = createBookGallery(book);
 
   if (image) {
     card.append(image);

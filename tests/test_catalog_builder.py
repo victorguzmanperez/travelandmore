@@ -408,7 +408,7 @@ class CatalogBuilderQA(unittest.TestCase):
 
             ws.cell(
                 row=row,
-                column=10,
+                column=9,
             ).value = 8
 
         self.expect_invalid(
@@ -429,7 +429,7 @@ class CatalogBuilderQA(unittest.TestCase):
 
             ws.cell(
                 row=row,
-                column=12,
+                column=11,
             ).value = (
                 "http://example.com/qa"
             )
@@ -443,7 +443,7 @@ class CatalogBuilderQA(unittest.TestCase):
 
         def mutate(workbook):
             ws = workbook[
-                "01_LIBROS"
+                "05_IMAGENES_LIBROS"
             ]
 
             row = first_data_row(
@@ -452,7 +452,7 @@ class CatalogBuilderQA(unittest.TestCase):
 
             ws.cell(
                 row=row,
-                column=7,
+                column=3,
             ).value = (
                 "assets/img/books/"
                 "__qa_no_existe__.jpg"
@@ -1017,3 +1017,14 @@ class AmazonLinkQA(unittest.TestCase):
             result["status"],
             "unverified",
         )
+
+class BookGalleryQA(unittest.TestCase):
+    def test_gallery_order_and_unknown_id(self):
+        rows = [(2, {"libro_id": "book", "tipo": "Personal", "imagen": "assets/img/books/padre-rico-padre-pobre.jpg", "orden": 2, "texto_alternativo": "Foto", "pie_foto": "", "activo": "Sí"}),
+                (3, {"libro_id": "book", "tipo": "Portada", "imagen": "assets/img/books/el-metodo-rico.jpg", "orden": 1, "texto_alternativo": "Portada", "pie_foto": "", "activo": "Sí"})]
+        errors = []
+        gallery = builder.load_book_images(rows, [(2, {"id": "book"})], errors)
+        self.assertEqual(errors, [])
+        self.assertEqual([x["orden"] for x in gallery["book"]], [1, 2])
+        builder.load_book_images(rows, [], errors)
+        self.assertTrue(any("desconocido" in error for error in errors))

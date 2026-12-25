@@ -1168,3 +1168,11 @@ small {
 }
 
 /* TAM-EDITORIAL-DISCLOSURE:END */
+
+/* Galeria de libros V2 */
+.book-gallery { min-width: 0; }
+.book-gallery__open { display: block; }
+.book-gallery__caption { margin: .5rem 1rem; text-align: center; font-size: .9rem; overflow-wrap: anywhere; }
+.book-gallery__controls { display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem; padding: .5rem; }
+.book-gallery__controls button { cursor: pointer; min-height: 44px; font: inherit; }
+.book-gallery__controls button:focus-visible, .book-gallery__open:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }

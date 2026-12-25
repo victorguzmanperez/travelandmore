@@ -80,6 +80,15 @@ export const books = [
     "categoria_id": "mentalidad-financiera",
     "estado": "Leído",
     "imagen": "assets/img/books/padre-rico-padre-pobre.jpg",
+    "imagenes": [
+      {
+        "tipo": "Portada",
+        "imagen": "assets/img/books/padre-rico-padre-pobre.jpg",
+        "orden": 1,
+        "texto_alternativo": "Portada de Padre rico, padre pobre",
+        "pie_foto": ""
+      }
+    ],
     "descripcion": "Un clásico de educación financiera que contrapone dos formas de entender el dinero, el trabajo y la riqueza. Robert T. Kiyosaki pone el foco en adquirir activos, desarrollar inteligencia financiera y aprender a hacer que el dinero trabaje para nosotros, cuestionando algunas ideas tradicionales sobre empleo, ahorro y patrimonio.",
     "opinion": "Fue el libro con el que empezó todo para mí hace ya unos meses. Es muy fácil de leer, pero al mismo tiempo consigue abrirte bastante la mente sobre la forma en la que entendemos el dinero. A través de la comparación entre su padre biológico, al que presenta como “padre pobre”, y el padre de su amigo, su “padre rico”, Kiyosaki va mostrando dos mentalidades completamente distintas sobre el trabajo, los ingresos, los activos o la inversión. Me hizo pensar especialmente en lo poco que se enseña educación financiera en las escuelas. Habla también de inversión inmobiliaria, creación de activos y de hacer que el dinero trabaje para ti. Eso sí, hay que tener presente que algunos ejemplos fiscales y legales están pensados para Estados Unidos y no son directamente aplicables en España. Aun así, para mí es un libro imprescindible para empezar a cambiar la forma de pensar sobre el dinero.",
     "rating": 5,
@@ -96,6 +105,15 @@ export const books = [
     "categoria_id": "mentalidad-financiera",
     "estado": "Leído",
     "imagen": "assets/img/books/los-secretos-de-la-mente-millonaria.jpg",
+    "imagenes": [
+      {
+        "tipo": "Portada",
+        "imagen": "assets/img/books/los-secretos-de-la-mente-millonaria.jpg",
+        "orden": 1,
+        "texto_alternativo": "Portada de Los secretos de la mente millonaria",
+        "pie_foto": ""
+      }
+    ],
     "descripcion": "T. Harv Eker parte de la idea de que cada persona desarrolla un “patrón del dinero” que condiciona su relación con la riqueza. El libro propone identificar y cambiar creencias y hábitos financieros limitantes, comparando distintas formas de pensar y actuar ante el dinero, las oportunidades y el éxito económico.",
     "opinion": "Es un libro que me hizo mirar más hacia dentro que hacia fuera. La idea que más me marcó fue entender que todos tenemos un “patrón del dinero”, construido con lo que hemos visto y aprendido durante años, y que ese patrón influye en muchas decisiones sin que seamos conscientes. Me hizo pensar mucho en que no basta con aprender más sobre finanzas: también hay que cambiar determinadas creencias y formas de pensar. Los 17 archivos de riqueza ayudan precisamente a cuestionarte muchas de ellas. Para mí fue una continuación perfecta después de Padre rico, padre pobre, porque profundiza todavía más en la mentalidad",
     "rating": 5,
@@ -112,6 +130,15 @@ export const books = [
     "categoria_id": "finanzas-personales",
     "estado": "Leído",
     "imagen": "assets/img/books/el-metodo-rico.jpg",
+    "imagenes": [
+      {
+        "tipo": "Portada",
+        "imagen": "assets/img/books/el-metodo-rico.jpg",
+        "orden": 1,
+        "texto_alternativo": "Portada de El Método RICO",
+        "pie_foto": ""
+      }
+    ],
     "descripcion": "Una guía de iniciación a las finanzas personales que recorre de forma práctica distintos pasos para mejorar la economía personal: controlar gastos, eliminar deudas, aumentar el ahorro, generar ingresos e invertir. Richard y Diego Gracia plantean un método orientado a construir activos y avanzar progresivamente hacia una mayor libertad financiera.",
     "opinion": "Si los dos libros anteriores (Padre rico, padre pobre y Los secretos de la mente millonaria) me ayudaron sobre todo a cambiar la mentalidad, El Método RICO fue el que empezó a poner orden y pasos concretos a todo eso. Me gustó especialmente porque baja a tierra conceptos como gastos, ahorro, deuda buena y mala, activos, pasivos, patrimonio neto o inversión, y lo hace de una forma muy práctica. Incluso en temas que pensaba que ya tenía claros conseguí aprender cosas nuevas. Para mí es un libro muy completo para alguien que quiere empezar a tomarse en serio sus finanzas y necesita saber no solo el porqué, sino también por dónde empezar.",
     "rating": 5,
@@ -128,6 +155,15 @@ export const books = [
     "categoria_id": "indexacion-carteras",
     "estado": "Leído",
     "imagen": "assets/img/books/independizate-de-papa-estado.jpg",
+    "imagenes": [
+      {
+        "tipo": "Portada",
+        "imagen": "assets/img/books/independizate-de-papa-estado.jpg",
+        "orden": 1,
+        "texto_alternativo": "Portada de Independízate de Papá Estado",
+        "pie_foto": ""
+      }
+    ],
     "descripcion": "Carlos Galán explica de forma sencilla cómo empezar a invertir a largo plazo sin necesidad de ser un experto. El libro se centra especialmente en el ahorro, los fondos indexados, la inversión automatizada y la planificación de la jubilación, proponiendo una hoja de ruta práctica para construir patrimonio con una visión de largo plazo.",
     "opinion": "Me pareció un libro muy ameno y fácil de leer, especialmente recomendable para alguien que nunca ha invertido o lleva poco tiempo haciéndolo. Explica de forma muy sencilla conceptos como los fondos indexados y la inversión a largo plazo, acompañándolos de ejemplos y cuadros que ayudan a visualizar cómo puede evolucionar una inversión con el paso de los años. Si ya llevas tiempo aprendiendo sobre finanzas habrá conceptos que te resulten conocidos, pero aun así siempre encuentras alguna idea o ejemplo que merece la pena. Para mí es una muy buena puerta de entrada a la inversión sencilla y de largo plazo.",
     "rating": 5,
@@ -144,6 +180,15 @@ export const books = [
     "categoria_id": "mentalidad-financiera",
     "estado": "Leyendo",
     "imagen": "assets/img/books/el-millonario-de-la-puerta-de-al-lado.jpg",
+    "imagenes": [
+      {
+        "tipo": "Portada",
+        "imagen": "assets/img/books/el-millonario-de-la-puerta-de-al-lado.jpg",
+        "orden": 1,
+        "texto_alternativo": "Portada de El millonario de la puerta de al lado",
+        "pie_foto": ""
+      }
+    ],
     "descripcion": "Un estudio sobre los hábitos y decisiones de personas que han conseguido acumular patrimonio sin llevar necesariamente un estilo de vida ostentoso. Thomas J. Stanley y William D. Danko analizan cómo viven, ahorran, consumen e invierten muchos millonarios, cuestionando la imagen tradicional que solemos asociar con la riqueza.",
     "opinion": "",
     "rating": null,
@@ -151,5 +196,37 @@ export const books = [
     "affiliate_url": "https://link.amazon/B01eV45RU",
     "destacado": false,
     "orden": 5
+  },
+  {
+    "id": "la-psicologia-del-dinero",
+    "titulo": "La psicología del dinero",
+    "autor": "Morgan Housel",
+    "categoria": "Mentalidad financiera",
+    "categoria_id": "mentalidad-financiera",
+    "estado": "Pendiente",
+    "imagen": "assets/img/books/la-psicologia-del-dinero.jpg",
+    "imagenes": [
+      {
+        "tipo": "Portada",
+        "imagen": "assets/img/books/la-psicologia-del-dinero.jpg",
+        "orden": 1,
+        "texto_alternativo": "Ficha de La psicología del dinero",
+        "pie_foto": ""
+      },
+      {
+        "tipo": "Personal",
+        "imagen": "assets/img/books/la-psicologia-del-dinero-navidad.jpg",
+        "orden": 2,
+        "texto_alternativo": "Mi ejemplar junto al árbol de Navidad",
+        "pie_foto": "Un regalo especial de Navidad de mi mujer."
+      }
+    ],
+    "descripcion": "Morgan Housel aborda nuestra relación con el dinero desde una perspectiva que va mucho más allá de los números, las inversiones y la rentabilidad.\n\nA través de historias y reflexiones, analiza cómo nuestras experiencias, emociones, hábitos y decisiones influyen en la manera en que ahorramos, invertimos y construimos nuestro patrimonio.\n\nUn libro que invita a reflexionar sobre la paciencia, el interés compuesto, la gestión del riesgo, la libertad financiera y, sobre todo, qué significa realmente tener suficiente y alcanzar una vida satisfactoria.",
+    "opinion": "Este libro tiene para mí un significado especial, porque ha sido uno de los regalos de Navidad de mi mujer, Lucía.\n\nLlevaba tiempo queriendo leerlo y es uno de los libros que más ganas tenía de incorporar a mi biblioteca personal.\n\nDespués de varios meses leyendo sobre educación financiera, inversión y crecimiento personal, cada vez tengo más claro que nuestra relación con el dinero no depende únicamente de cuánto ganamos o de cómo invertimos, sino también de nuestra forma de pensar, de nuestros hábitos y de las decisiones que tomamos a lo largo de nuestra vida.\n\nActualmente sigo leyendo El millonario de la puerta de al lado, pero tengo muchas ganas de comenzar también este libro y descubrir qué nuevas perspectivas puede aportarme Morgan Housel.\n\nQuiero disfrutar de su lectura sin prisas, tomar notas, reflexionar sobre sus enseñanzas e intentar trasladar aquello que aprenda a mi propia vida.\n\nTodavía no puedo dar una valoración del libro, pero sí puedo decir que comienzo esta nueva lectura con muchísima ilusión.\n\nPorque nunca es tarde para seguir aprendiendo, cuestionar nuestras ideas y convertirnos en una mejor versión de nosotros mismos.",
+    "rating": null,
+    "substack_url": "",
+    "affiliate_url": "https://link.amazon/B0cI5J9ld",
+    "destacado": true,
+    "orden": 6
   }
 ];

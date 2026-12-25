@@ -7,7 +7,7 @@ const required = [
   "index.html",
   "sobre-mi.html",
   "indexa.html",
-  "american-express.html",
+  "revolut.html",
   "biblioteca.html",
   "compras.html",
   "privacidad.html",
@@ -42,7 +42,7 @@ test("Travel & More home exposes the agreed V1 routes", () => {
 
   assert.match(html, /biblioteca\.html/);
   assert.match(html, /compras\.html/);
-  assert.match(html, /american-express\.html/);
+  assert.match(html, /revolut\.html/);
   assert.match(html, /sobre-mi\.html/);
   assert.match(
     html,
@@ -272,7 +272,7 @@ test("affiliate disclosure page is complete and transparent", () => {
 
   assert.match(
     html,
-    /American Express/
+    /Revolut/
   );
 
   assert.match(
@@ -379,7 +379,7 @@ test("TAM-0.4 metadata is coherent across primary pages", () => {
     ["biblioteca.html", "https://victorguzmanperez.github.io/travelandmore/biblioteca.html"],
     ["compras.html", "https://victorguzmanperez.github.io/travelandmore/compras.html"],
     ["indexa.html", "https://victorguzmanperez.github.io/travelandmore/indexa.html"],
-    ["american-express.html", "https://victorguzmanperez.github.io/travelandmore/american-express.html"],
+    ["revolut.html", "https://victorguzmanperez.github.io/travelandmore/revolut.html"],
   ];
 
   for (const [path, canonical] of pages) {
@@ -539,7 +539,7 @@ test("Google Analytics is not statically embedded in Travel & More HTML", () => 
     "biblioteca.html",
     "compras.html",
     "indexa.html",
-    "american-express.html",
+    "revolut.html",
     "privacidad.html",
     "cookies.html",
     "afiliados.html",
@@ -595,54 +595,18 @@ test("privacy preferences can be accepted rejected and reopened", () => {
   );
 });
 
-test("American Express referral stays contextual and transparent", () => {
+test("Revolut referral stays contextual and transparent", () => {
   const home = readFileSync("index.html", "utf8");
-  const amex = readFileSync("american-express.html", "utf8");
-
-  assert.match(
-    home,
-    /href="american-express\.html"/
-  );
-
-  assert.match(
-    home,
-    /Nuestra American Express Gold/
-  );
-
-  assert.doesNotMatch(
-    home,
-    /americanexpress\.com\/es-es\/referral\/gold/
-  );
-
-  assert.match(
-    amex,
-    /href="https:\/\/americanexpress\.com\/es-es\/referral\/gold\?ref=vICTOGRDl8&amp;XL=MNMNS"\s+target="_blank"\s+rel="noopener noreferrer"/
-  );
-
-  assert.match(
-    amex,
-    /24\.000 puntos Membership Rewards/
-  );
-
-  assert.match(
-    amex,
-    /2\.000 puntos cada mes/
-  );
-
-  assert.match(
-    amex,
-    /1\.000 &euro;/
-  );
-
-  assert.match(
-    amex,
-    /pueden cambiar/
-  );
-
-  assert.match(
-    amex,
-    /No es asesoramiento financiero/
-  );
+  const page = readFileSync("revolut.html", "utf8");
+  assert.ok(home.includes('href="revolut.html"'));
+  assert.ok(!home.includes('american-express.html'));
+  assert.ok(!home.includes('referral-code='));
+  assert.ok(page.includes('https://revolut.com/referral/?referral-code=victory9e!DEC1-26-VR-ES&amp;geo-redirect'));
+  assert.ok(page.includes('rel="noopener noreferrer sponsored"'));
+  assert.ok(page.includes('podría recibir una recompensa'));
+  assert.ok(page.includes('no es dinero gratis'));
+  assert.ok(page.includes('No es asesoramiento financiero'));
+  assert.ok(!readFileSync('american-express.html','utf8').includes('americanexpress.com'));
 });
 
 
@@ -824,3 +788,12 @@ test("catalog descriptions use expandable disclosures", () => {
     /product\.descripcion/
   );
 });
+
+test("book gallery uses ordered images and accessible navigation", () => {
+  const source = readFileSync("assets/js/catalog.js", "utf8");
+  assert.match(source, /book\.imagenes/);
+  assert.match(source, /aria-live/);
+  assert.match(source, /createBookGallery\(book\)/);
+});
+
+test("Revolut V2.2 calculator and editorial sections",()=>{const page=readFileSync('revolut.html','utf8');for(const id of ['funciones','puntos','calculadora','canjes','viajes','inversion','rev-spend','rev-plan','rev-month','rev-year']) assert.ok(page.includes(`id="${id}"`));assert.ok(!page.includes('<h2>Mi criterio</h2>'));assert.ok(page.includes('assets/js/revolut.js'));assert.ok(readFileSync('assets/js/revolut.js','utf8').includes('valueAsNumber'));});
